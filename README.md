@@ -1,4 +1,4 @@
-@"
+
 # Soggybot
 
 A Discord app that summons custom soggy cats anywhere on Discord (servers, group chats, and DMs).
