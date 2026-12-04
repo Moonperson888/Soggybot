@@ -1,6 +1,9 @@
 import os
 import random
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 import discord
+from discord import app_commands
 from discord.ext import commands
 
 TOKEN = os.environ["DISCORD_TOKEN"]
@@ -21,6 +24,8 @@ async def on_ready():
     print(f"Soggybot online as {bot.user}!")
 
 @bot.tree.command(name="soggy", description="Summon a soggy cat")
+@app_commands.allowed_installs(guilds=True, users=True)
+@app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
 async def soggy(interaction: discord.Interaction, name: str = None):
     images = get_cat_images()
     if not images:
@@ -35,9 +40,6 @@ async def soggy(interaction: discord.Interaction, name: str = None):
 
     await interaction.response.send_message(file=discord.File(os.path.join(CAT_FOLDER, chosen)))
 
-import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
 threading.Thread(target=lambda: HTTPServer(("0.0.0.0", int(os.environ.get("PORT", 8080))), type("H", (BaseHTTPRequestHandler,), {"do_GET": lambda s: (s.send_response(200), s.end_headers())})).serve_forever(), daemon=True).start()
-
 bot.run(TOKEN)
 
