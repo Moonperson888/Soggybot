@@ -35,5 +35,9 @@ async def soggy(interaction: discord.Interaction, name: str = None):
 
     await interaction.response.send_message(file=discord.File(os.path.join(CAT_FOLDER, chosen)))
 
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+threading.Thread(target=lambda: HTTPServer(("0.0.0.0", int(os.environ.get("PORT", 8080))), type("H", (BaseHTTPRequestHandler,), {"do_GET": lambda s: (s.send_response(200), s.end_headers())})).serve_forever(), daemon=True).start()
+
 bot.run(TOKEN)
 
